@@ -205,7 +205,7 @@ end
 
 -- Make a table for bitwise encoding and decoding of class table
 local classDecoderTable = {
-  'MAGE','WARRIOR','DEATHKNIGHT','WARLOCK','DRUID','SHAMAN','ROGUE','PRIEST','PALADIN','HUNTER'}
+  'MAGE','WARRIOR','DEATHKNIGHT','WARLOCK','DRUID','SHAMAN','ROGUE','PRIEST','PALADIN','HUNTER','DEMONHUNTER','MONK'}
 local classEncoderTable = {}
 for i, class in ipairs(classDecoderTable) do
   classEncoderTable[class] = i

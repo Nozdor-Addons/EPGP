@@ -581,33 +581,46 @@ for u, l in pairs(classLocalizeTable) do
     classBitTable[u] = 2^classCount
     classCount = classCount + 1
 end
+-- NOZDOR: the new classes take the next free bits; the table above must stay as it is,
+-- otherwise the bits of the old classes would shift for clients without this update.
+for i, class in ipairs({'DEMONHUNTER', 'MONK'}) do
+    local name = class == 'MONK' and 'Monk' or 'Demon Hunter'
+    classLocalizeTable[class] = name
+    classUnlocalizeTable[name] = class
+    local localized = LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class]
+    if localized then
+        classLocalizeTable[class] = localized
+        classUnlocalizeTable[localized] = class
+    end
+    classBitTable[class] = 2^(classCount + i - 1)
+end
 
 -- Data below has been provided by Maddeathelf and has been modified afterwards
 -- Thanks for the data and code!
 local autopassTable = {
     ['One-Handed Axes']     = {'WARLOCK','MAGE','DRUID','PRIEST'},
-    ['Librams']             = {'DEATHKNIGHT','WARRIOR','ROGUE','MAGE','PRIEST','WARLOCK','DRUID','HUNTER','SHAMAN'},
-    ['Thrown']              = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST'},
-    ['Idols']               = {'DEATHKNIGHT','WARRIOR','SHAMAN','MAGE','PRIEST','WARLOCK','HUNTER','PALADIN','ROGUE'},
-    ['Crossbows']           = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST'},
-    ['Plate']               = {'HUNTER','WARLOCK','SHAMAN','MAGE','DRUID','ROGUE','PRIEST'},
-    ['One-Handed Maces']    = {'MAGE','HUNTER','WARLOCK'},
+    ['Librams']             = {'DEATHKNIGHT','WARRIOR','ROGUE','MAGE','PRIEST','WARLOCK','DRUID','HUNTER','SHAMAN','DEMONHUNTER','MONK'},
+    ['Thrown']              = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST','DEMONHUNTER','MONK'},
+    ['Idols']               = {'DEATHKNIGHT','WARRIOR','SHAMAN','MAGE','PRIEST','WARLOCK','HUNTER','PALADIN','ROGUE','DEMONHUNTER','MONK'},
+    ['Crossbows']           = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST','DEMONHUNTER','MONK'},
+    ['Plate']               = {'HUNTER','WARLOCK','SHAMAN','MAGE','DRUID','ROGUE','PRIEST','DEMONHUNTER','MONK'},
+    ['One-Handed Maces']    = {'MAGE','HUNTER','WARLOCK','DEMONHUNTER'},
     ['One-Handed Swords']   = {'DRUID','SHAMAN','PRIEST'},
-    ['Shields']             = {'DEATHKNIGHT','WARLOCK','ROGUE','MAGE','DRUID','HUNTER','PRIEST'},
-    ['Two-Handed Maces']    = {'MAGE','HUNTER','ROGUE','WARLOCK','PRIEST'},
-    ['Totems']              = {'DEATHKNIGHT','WARRIOR','ROGUE','MAGE','PRIEST','WARLOCK','DRUID','HUNTER','PALADIN'},
-    ['Daggers']             = {'DEATHKNIGHT','PALADIN'},
-    ['Two-Handed Swords']   = {'WARLOCK','SHAMAN','MAGE','DRUID','ROGUE','PRIEST'},
-    ['Bows']                = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST'},
+    ['Shields']             = {'DEATHKNIGHT','WARLOCK','ROGUE','MAGE','DRUID','HUNTER','PRIEST','DEMONHUNTER','MONK'},
+    ['Two-Handed Maces']    = {'MAGE','HUNTER','ROGUE','WARLOCK','PRIEST','DEMONHUNTER','MONK'},
+    ['Totems']              = {'DEATHKNIGHT','WARRIOR','ROGUE','MAGE','PRIEST','WARLOCK','DRUID','HUNTER','PALADIN','DEMONHUNTER','MONK'},
+    ['Daggers']             = {'DEATHKNIGHT','PALADIN','MONK'},
+    ['Two-Handed Swords']   = {'WARLOCK','SHAMAN','MAGE','DRUID','ROGUE','PRIEST','DEMONHUNTER','MONK'},
+    ['Bows']                = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST','DEMONHUNTER','MONK'},
     ['Leather']             = {'MAGE','WARLOCK','PRIEST'},
-    ['Polearms']            = {'SHAMAN','MAGE','ROGUE','PRIEST'},
-    ['Guns']                = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST'},
+    ['Polearms']            = {'SHAMAN','MAGE','ROGUE','PRIEST','DEMONHUNTER'},
+    ['Guns']                = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','DRUID','SHAMAN','PRIEST','DEMONHUNTER','MONK'},
     ['Fist Weapons']        = {'DEATHKNIGHT','WARLOCK','PALADIN','MAGE','PRIEST'},
-    ['Mail']                = {'WARLOCK','ROGUE','MAGE','DRUID','PRIEST'},
-    ['Wands']               = {'DEATHKNIGHT','WARRIOR','PALADIN','HUNTER','DRUID','ROGUE','SHAMAN'},
-    ['Staves']              = {'DEATHKNIGHT','ROGUE','PALADIN'},
-    ['Two-Handed Axes']     = {'WARLOCK','ROGUE','MAGE','DRUID','PRIEST'},
-    ['Sigils']              = {'PALADIN','WARRIOR','ROGUE','MAGE','PRIEST','WARLOCK','DRUID','HUNTER','SHAMAN'}
+    ['Mail']                = {'WARLOCK','ROGUE','MAGE','DRUID','PRIEST','DEMONHUNTER','MONK'},
+    ['Wands']               = {'DEATHKNIGHT','WARRIOR','PALADIN','HUNTER','DRUID','ROGUE','SHAMAN','DEMONHUNTER','MONK'},
+    ['Staves']              = {'DEATHKNIGHT','ROGUE','PALADIN','DEMONHUNTER'},
+    ['Two-Handed Axes']     = {'WARLOCK','ROGUE','MAGE','DRUID','PRIEST','DEMONHUNTER','MONK'},
+    ['Sigils']              = {'PALADIN','WARRIOR','ROGUE','MAGE','PRIEST','WARLOCK','DRUID','HUNTER','SHAMAN','DEMONHUNTER','MONK'}
 }
 -- Make the lookup table for localized subTypes.
 local subTypeLocalized = {}
@@ -651,7 +664,9 @@ function LootMaster:GetItemAutoPassClasses(item)
               ['ROGUE']           = true,
               ['PRIEST']          = true,
               ['PALADIN']         = true,
-              ['HUNTER']          = true
+              ['HUNTER']          = true,
+              ['DEMONHUNTER']     = true,
+              ['MONK']            = true
           }
 
           localizedClasses = {strsplit(',',localizedClasses)}
