@@ -12,6 +12,8 @@
 ## X-Curse-Project-Name: EPGPLootmaster
 ## X-Curse-Project-ID: epgp_lootmaster
 ## X-Curse-Repository-ID: wow/epgp_lootmaster/mainline
+## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 lootmaster_ml.lua
 lootmaster_ml_ui.lua
 lootmaster_options_buttonwidget.lua

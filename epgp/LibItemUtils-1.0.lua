@@ -105,6 +105,44 @@ local disallowed = {
     Totems = true,
     Wands = true,
   },
+  DEMONHUNTER = {
+    Mail = true,
+    Plate = true,
+    Shields = true,
+    Bows = true,
+    Crossbows = true,
+    Guns = true,
+    ["One-Handed Maces"] = true,
+    Polearms = true,
+    Staves = true,
+    ["Two-Handed Axes"] = true,
+    ["Two-Handed Maces"] = true,
+    ["Two-Handed Swords"] = true,
+    Idols = true,
+    Librams = true,
+    Sigils = true,
+    Thrown = true,
+    Totems = true,
+    Wands = true,
+  },
+  MONK = {
+    Mail = true,
+    Plate = true,
+    Shields = true,
+    Bows = true,
+    Crossbows = true,
+    Daggers = true,
+    Guns = true,
+    ["Two-Handed Axes"] = true,
+    ["Two-Handed Maces"] = true,
+    ["Two-Handed Swords"] = true,
+    Idols = true,
+    Librams = true,
+    Sigils = true,
+    Thrown = true,
+    Totems = true,
+    Wands = true,
+  },
   DRUID = {
     Mail = true,
     Plate = true,
@@ -297,7 +335,7 @@ function lib:ClassCanUse(class, item)
 
   -- Check if players can equip this item.
   subType = LBIR[subType]
-  if disallowed[class][subType] then
+  if disallowed[class] and disallowed[class][subType] then
     return false
   end
 

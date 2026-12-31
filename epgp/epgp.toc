@@ -7,6 +7,8 @@
 ## SavedVariables: EPGP_DB
 ## X-Category: Guild
 ## X-Website: http://code.google.com/p/epgp/
+## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 
 libs\LibStub\LibStub.lua
 libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
